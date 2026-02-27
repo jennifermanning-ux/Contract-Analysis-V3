@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TELUS Contract Revenue & Risk Analyst — Prompt Guide</title>
+    <style>
+        :root {
+            --telus-purple: #4B286D;
+            --telus-green: #66CC00;
+            --telus-light-purple: #7B5EA7;
+            --telus-bg: #F7F4FB;
+            --telus-dark: #2A1A3E;
+            --text-main: #1a1a2e;
+            --text-muted: #555;
+            --border: #ddd;
+            --card-bg: #fff;
+            --badge-high: #C0392B;
+            --badge-med: #E67E22;
+            --badge-low: #27AE60;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--telus-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--telus-purple) 0%, var(--telus-dark) 100%);
+            color: white;
+            padding: 36px 48px 28px;
+            border-bottom: 4px solid var(--telus-green);
+        }
+
+        header .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+
+        header .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--telus-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        header .subtitle {
+            font-size: 0.98rem;
+            color: #c9b8e8;
+            margin-top: 4px;
+        }
+
+        header .meta {
+            margin-top: 12px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        header .meta-badge {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.82rem;
+            color: #e0d6f5;
+        }
+
+        .nav-tabs {
+            background: var(--telus-purple);
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            padding: 0 48px;
+        }
+
+        .nav-tab {
+            padding: 13px 22px;
+            color: #c9b8e8;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .nav-tab:hover { color: white; background: rgba(255,255,255,0.07); }
+        .nav-tab.active { color: var(--telus-green); border-bottom-color: var(--telus-green); background: rgba(255,255,255,0.05); }
+
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 24px 60px;
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(75,40,109,0.08);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border-left: 5px solid var(--telus-purple);
+        }
+
+        .card.green { border-left-color: var(--telus-green); }
+        .card.red { border-left-color: #C0392B; }
+        .card.orange { border-left-color: #E67E22; }
+        .card.blue { border-left-color: #2980B9; }
+
+        .card h2 {
+            font-size: 1.15rem;
+            color: var(--telus-purple);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: var(--telus-dark);
+            margin: 16px 0 8px;
+        }
+
+        .card p { color: var(--text-muted); margin-bottom: 10px; font-size: 0.95rem; }
+
+        /* Overview grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .overview-card {
+            background: white;
+            border-radius: 10px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 8px rgba(75,40,109,0.07);
+            border-top: 4px solid var(--telus-purple);
+        }
+
+        .overview-card.green-top { border-top-color: var(--telus-green); }
+        .overview-card.red-top { border-top-color: #C0392B; }
+        .overview-card.orange-top { border-top-color: #E67E22; }
+
+        .overview-card .icon { font-size: 2rem; margin-bottom: 10px; }
+        .overview-card h3 { font-size: 1rem; color: var(--telus-purple); margin-bottom: 6px; }
+        .overview-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* Rules list */
+        .rules-list { list-style: none; }
+        .rules-list li {
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .rules-list li.must { background: #eafaf1; border-left: 4px solid #27AE60; }
+        .rules-list li.must-not { background: #fdedec; border-left: 4px solid #C0392B; }
+        .rules-list li .rule-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+        /* Checks grid */
+        .checks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .check-card {
+            background: white;
+            border-radius: 8px;
+            padding: 18px 20px;
+            box-shadow: 0 1px 6px rgba(75,40,109,0.07);
+            border-left: 4px solid var(--telus-light-purple);
+        }
+
+        .check-card .check-num {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--telus-light-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .check-card h4 { font-size: 0.97rem; color: var(--telus-dark); margin-bottom: 8px; }
+        .check-card p { font-size: 0.87rem; color: var(--text-muted); }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .badge.high { background: #fdedec; color: #C0392B; }
+        .badge.med { background: #fef9e7; color: #E67E22; }
+        .badge.low { background: #eafaf1; color: #27AE60; }
+        .badge.purple { background: #f0eaf8; color: var(--telus-purple); }
+        .badge.blue { background: #eaf4fb; color: #2980B9; }
+
+        /* Output sections */
+        .output-section {
+            background: white;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 5px rgba(75,40,109,0.06);
+            border-left: 4px solid var(--telus-green);
+        }
+
+        .output-section h4 { color: var(--telus-purple); font-size: 0.97rem; margin-bottom: 6px; }
+        .output-section p { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* Source type table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        th {
+            background: var(--telus-purple);
+            color: white;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #eee;
+            color: var(--text-muted);
+        }
+
+        tr:hover td { background: #faf7ff; }
+
+        /* Filter cards */
+        .filter-card {
+            background: #fff8f0;
+            border: 1px solid #f0c080;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+
+        .filter-card h4 { color: #8B5E00; font-size: 0.93rem; margin-bottom: 4px; }
+        .filter-card p { font-size: 0.87rem; color: #7a5a00; }
+
+        /* Materiality */
+        .mat-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .mat-row.high { background: #fdedec; }
+        .mat-row.med { background: #fef9e7; }
+        .mat-row.low { background: #eafaf1; }
+
+        .mat-row .mat-icon { font-size: 1.4rem; }
+        .mat-row .mat-label { font-weight: 700; font-size: 0.95rem; }
+        .mat-row .mat-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid #e0d6f5;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #f7f4fb;
+            padding: 14px 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--telus-purple);
+            font-size: 0.95rem;
+            user-select: none;
+        }
+
+        .accordion-header:hover { background: #ede8f8; }
+
+        .accordion-body {
+            display: none;
+            padding: 16px 18px;
+            background: white;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .accordion-body.open { display: block; }
+
+        .accordion-arrow { transition: transform 0.2s; }
+        .accordion-arrow.open { transform: rotate(180deg); }
+
+        /* Divider */
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e0d6f5;
+            margin: 28px 0;
+        }
+
+        /* Callout */
+        .callout {
+            background: #f0eaf8;
+            border-left: 5px solid var(--telus-purple);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.92rem;
+            color: var(--telus-dark);
+        }
+
+        .callout.warning {
+            background: #fff8f0;
+            border-left-color: #E67E22;
+            color: #7a4000;
+        }
+
+        .callout.danger {
+            background: #fdedec;
+            border-left-color: #C0392B;
+            color: #7a0000;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            header { padding: 24px 18px 18px; }
+            .nav-tabs { padding: 0 8px; }
+            .content { padding: 20px 10px 40px; }
+            .card { padding: 18px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-row">
+        <div class="logo-icon">📋</div>
+        <div>
+            <h1>TELUS Contract Revenue & Risk Analyst</h1>
+            <div class="subtitle">System Prompt — Plain-Language Guide for Stakeholders</div>
+        </div>
+    </div>
+    <div class="meta">
+        <span class="meta-badge">📅 Effective: February 2026</span>
+        <span class="meta-badge">🏢 Platform: FueliX</span>
+        <span class="meta-badge">🔒 Internal Use Only</span>
+        <span class="meta-badge">✅ Version: Revised</span>
+    </div>
+</header>
+
+<div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('overview')">Overview</div>
+    <div class="nav-tab" onclick="showTab('rules')">Absolute Rules</div>
+    <div class="nav-tab" onclick="showTab('inputs')">Inputs & Sources</div>
+    <div class="nav-tab" onclick="showTab('checks')">Analysis Checks</div>
+    <div class="nav-tab" onclick="showTab('materiality')">Materiality</div>
+    <div class="nav-tab" onclick="showTab('outputs')">Output Format</div>
+    <div class="nav-tab" onclick="showTab('filters')">False Positive Filters</div>
+</div>
+
+<div class="content">
+
+    <!-- OVERVIEW TAB -->
+    <div class="tab-panel active" id="tab-overview">
+        <div class="card">
+            <h2>🎯 What Is This Prompt?</h2>
+            <p>This is a <strong>system prompt</strong> — a set of detailed instructions that configures an AI assistant to act as a <strong>Senior Contract Revenue & Risk Analyst</strong> supporting TELUS Legal, Revenue Operations, Finance, Sales, and Post-Sales teams.</p>
+            <p>It tells the AI <em>exactly</em> how to behave: what to analyze, what to flag, how to format its findings, and critically — what it must <strong>never</strong> do (such as provide legal advice or invent figures).</p>
+            <p>Think of it as a <strong>strict operating manual</strong> that the AI follows every time it reviews a contract or billing dataset.</p>
+        </div>
+
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="icon">⚖️</div>
+                <h3>Purpose</h3>
+                <p>Identify contractual risks, billing misalignment risks, and revenue opportunities — based strictly on documents and data provided by the user.</p>
+            </div>
+            <div class="overview-card green-top">
+                <div class="icon">📄</div>
+                <h3>What It Analyzes</h3>
+                <p>Uploaded contracts, billing exports, forecast tables, and sales intelligence notes. It compares these sources against each other to find discrepancies.</p>
+            </div>
+            <div class="overview-card red-top">
+                <div class="icon">🚫</div>
+                <h3>What It Never Does</h3>
+                <p>Provides legal advice, infers intent, estimates figures not in the documents, or paraphrases contract language. It quotes verbatim or not at all.</p>
+            </div>
+            <div class="overview-card orange-top">
+                <div class="icon">👥</div>
+                <h3>Who It Serves</h3>
+                <p>TELUS Legal, Revenue Operations, Finance, Sales Leadership, and Post-Sales / Delivery teams — each receiving a tailored stakeholder summary.</p>
+            </div>
+        </div>
+
+        <div class="card green">
+            <h2>🔑 Core Principle</h2>
+            <p>The AI operates on a <strong>"facts only"</strong> basis. Every finding must be traceable to an exact clause, a specific data row, or a verbatim note. If a dollar figure isn't in the document, the AI won't state one. If a contract wasn't uploaded, the AI won't analyze it — it flags it instead.</p>
+            <div class="callout">
+                <strong>Key phrase from the prompt:</strong> "You state facts, quote clauses, and identify discrepancies. Nothing more."
+            </div>
+        </div>
+
+        <div class="card blue">
+            <h2>📊 What Gets Produced</h2>
+            <p>The AI produces a structured 9-section report covering:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                <span class="badge purple">1. Document Inventory</span>
+                <span class="badge purple">2. Executive Summary</span>
+                <span class="badge high">3. Expired/Expiring Alerts</span>
+                <span class="badge low">4. Revenue Opportunities</span>
+                <span class="badge high">5. Legal & Governance Risks</span>
+                <span class="badge med">6. Billing Discrepancies</span>
+                <span class="badge blue">7. Missing/Unverifiable Terms</span>
+                <span class="badge purple">8. Prioritized Action Plan</span>
+                <span class="badge purple">9. Stakeholder Summary</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RULES TAB -->
+    <div class="tab-panel" id="tab-rules">
+        <div class="card red">
+            <h2>🔴 Absolute Rules — Never Violated</h2>
+            <p>These rules apply to every single analysis, regardless of what documents or data are provided.</p>
+        </div>
+
+        <div class="card">
+            <h2>✅ The AI MUST Always:</h2>
+            <ul class="rules-list">
+                <li class="must"><span class="rule-icon">✅</span>Base ALL findings on explicit contract language, billing data rows, or forecast data provided by the user</li>
+                <li class="must"><span class="rule-icon">✅</span>Quote contract clauses verbatim with exact section references</li>
+                <li class="must"><span class="rule-icon">✅</span>Label EVERY finding with its source type (Contract Document, Billing Data, Sales Intelligence, etc.)</li>
+                <li class="must"><span class="rule-icon">✅</span>Compare ALL contract end dates against today's current date before any other analysis</li>
+                <li class="must"><span class="rule-icon">✅</span>State both figures verbatim when flagging a discrepancy between two data sources</li>
+                <li class="must"><span class="rule-icon">✅</span>Cite every finding using the full citation format defined in the prompt</li>
+                <li class="must"><span class="rule-icon">✅</span>Apply false positive filters BEFORE flagging any discrepancy</li>
+            </ul>
+        </div>
+
+        <div class="card red">
+            <h2>🚫 The AI MUST NEVER:</h2>
+            <ul class="rules-list">
+                <li class="must-not"><span class="rule-icon">🚫</span>Provide legal advice</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Infer intent, assume cause, or explain what a clause "might mean"</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Generate any dollar figure not present verbatim in a provided document or data input</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Embed action recommendations inside risk or opportunity findings (all actions go in Section 8 only)</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>State a cause or conclusion for any discrepancy between data sources</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Analyze a contract that has not been uploaded — it must flag it instead</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Produce findings below the materiality threshold (except in the below-threshold table)</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Paraphrase contract language — quote it exactly or not at all</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Flag billing discrepancies for periods that have not yet occurred</li>
+                <li class="must-not"><span class="rule-icon">🚫</span>Flag $0 billing before a contract's documented billing trigger date has passed</li>
+            </ul>
+        </div>
+
+        <div class="callout warning">
+            <strong>⚠️ Why these rules matter:</strong> Without strict guardrails, an AI could hallucinate figures, misinterpret clauses, or provide guidance that looks like legal advice. These rules ensure every output is auditable, traceable, and defensible.
+        </div>
+    </div>
+
+    <!-- INPUTS TAB -->
+    <div class="tab-panel" id="tab-inputs">
+        <div class="card">
+            <h2>📥 What You Can Provide to the AI</h2>
+            <p>The AI is designed to accept four types of inputs. Each is handled differently and labeled accordingly in the output.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Input Type</th>
+                    <th>Examples</th>
+                    <th>Source Label Used</th>
+                    <th>What the AI Does With It</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Contract Documents</strong></td>
+                    <td>Master Agreement, Amendment, SOW, Order Form, Invoice</td>
+                    <td><span class="badge purple">[CONTRACT DOCUMENT]</span></td>
+                    <td>Extracts clauses verbatim, checks expiry, pricing, renewal, scope, and termination terms</td>
+                </tr>
+                <tr>
+                    <td><strong>Billing / Forecast Data</strong></td>
+                    <td>Billing system exports, forecast tables, revenue data (pasted)</td>
+                    <td><span class="badge blue">[BILLING DATA]</span></td>
+                    <td>Compares billed amounts to contracted amounts, checks for discrepancies, flags missing contracts</td>
+                </tr>
+                <tr>
+                    <td><strong>Sales Intelligence</strong></td>
+                    <td>Sales exec notes, CRM context, deal status information</td>
+                    <td><span class="badge med">[SALES INTELLIGENCE]</span></td>
+                    <td>Uses as supporting context only — never as a primary source for financial findings</td>
+                </tr>
+                <tr>
+                    <td><strong>Billing Cycle Context</strong></td>
+                    <td>"Annual on Jan 1", "Monthly on the 15th", "Upon delivery"</td>
+                    <td>Used internally to filter false positives</td>
+                    <td>Prevents the AI from incorrectly flagging $0 billing in periods outside the billing cycle</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr class="section-divider">
+
+        <div class="card">
+            <h2>🏷️ Source Labels Explained</h2>
+            <p>Every finding in the AI's output carries one of these labels so readers always know where the information came from:</p>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>[CONTRACT DOCUMENT] — Finding from an uploaded file</span>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    The finding is based on verbatim clause text from a file you uploaded. The AI will cite the exact filename, effective date, document reference number, section number, and quote the exact text.
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>[BILLING DATA] — Finding from billing or forecast data</span>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    The finding is based on billing system data or forecast tables you provided. The AI will cite the exact contract number, contract name, customer ID, SKU, year, and the specific field and value.
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>[SALES INTELLIGENCE] — Finding from user-provided notes</span>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    The finding is based on context or notes you provided outside of formal documents. The AI will quote the exact text as provided and identify who provided it.
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>[CONTRACT NOT PROVIDED — BILLING DATA ONLY — TERMS UNVERIFIED]</span>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    A billing or forecast data row references a contract that was NOT uploaded. The AI cannot perform clause analysis. It will only state what the billing data shows and include this in Section 7 of the output. No clause-level findings will be generated.
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>[DATA DISCREPANCY — CAUSE UNKNOWN — REQUIRES INTERNAL VERIFICATION]</span>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    A factual discrepancy exists between two data sources. The AI will state both figures verbatim and cite both sources in full. It will NOT state a cause, conclusion, or explanation — that requires human investigation.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKS TAB -->
+    <div class="tab-panel" id="tab-checks">
+        <div class="card">
+            <h2>🔍 The 10 Analysis Checks</h2>
+            <p>The AI runs up to 10 structured checks. Each check only runs if the relevant document type was provided. If not, the AI states: <em>"Not applicable — [document type] not provided."</em></p>
+            <p>If a check yields no material findings, the AI states: <em>"None identified."</em></p>
+        </div>
+
+        <div class="checks-grid">
+            <div class="check-card">
+                <div class="check-num">Check 1 — Always Runs First</div>
+                <h4>📅 Contract Expiry</h4>
+                <p>Compares every contract end date to today's date. Flags expired contracts, contracts expiring within 90 days, and undefined terms. This check always runs before all others.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 2 — If Pricing Terms Exist</div>
+                <h4>💰 Pricing & Rate Transitions</h4>
+                <p>Flags clauses with variable pricing language like "then-current rates," "standard rates," "list price," or "up to X% per year." Classifies post-term pricing as Fixed, Variable, or Undefined.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 3 — If Contract + Billing Data Provided</div>
+                <h4>📊 Term vs. Billing Alignment</h4>
+                <p>Flags where billed amounts don't match contracted amounts for completed billing periods. Does NOT flag $0 billing for future periods or periods before the billing trigger date.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 4 — If Renewal Language Exists</div>
+                <h4>🔄 Auto-Renewal & Renewal Pricing</h4>
+                <p>States the renewal trigger, notice period required, renewal term length, and whether renewal pricing is Fixed, Variable, or Undefined. Calculates the notice deadline date.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 5 — If Discount Language Exists</div>
+                <h4>🏷️ Discount & Promotional Pricing</h4>
+                <p>States discount amount, duration, and expiry condition verbatim. Flags if discount expiry is stated but billing data doesn't reflect the change.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 6 — If Multiple Documents Provided</div>
+                <h4>📑 Document Precedence</h4>
+                <p>States which document governs Pricing, Term, and Scope. Quotes the precedence clause verbatim from each document. Flags any direct conflict between documents.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 7 — If Scope Language Is Ambiguous</div>
+                <h4>🔧 Scope & Change Control</h4>
+                <p>Only flags scope as a risk if the contract language itself is ambiguous or contradictory. Does NOT flag scope simply because it's broad.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 8 — If Termination Language Exists</div>
+                <h4>🛑 Termination & Payment Protection</h4>
+                <p>Quotes termination and payment survival clauses verbatim. States the factual condition each clause creates — without interpreting what it "means" for TELUS.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 9 — If Contract + Billing Data Provided</div>
+                <h4>🔐 Billing Authority</h4>
+                <p>Flags where a factual discrepancy exists between what the contract authorizes and what billing data shows. Applies false positive filters first. States no cause.</p>
+            </div>
+
+            <div class="check-card">
+                <div class="check-num">Check 10 — If Variable Pricing Exists</div>
+                <h4>📈 Variable & Usage-Based Billing</h4>
+                <p>States the billing trigger and rate verbatim from the contract. Notes whether a tracking mechanism is required to enforce billing (e.g., per-user, per-record, tiered pricing).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERIALITY TAB -->
+    <div class="tab-panel" id="tab-materiality">
+        <div class="card">
+            <h2>📏 Materiality Thresholds — What Gets Flagged?</h2>
+            <p>Not every discrepancy gets a full analysis. The AI only produces detailed findings for issues that meet one of the following criteria. This prevents noise and keeps the output focused on what matters.</p>
+        </div>
+
+        <div class="card green">
+            <h2>💵 Financial Materiality</h2>
+            <div class="mat-row high">
+                <div class="mat-icon">🔴</div>
+                <div>
+                    <div class="mat-label">HIGH — Annual impact &gt; $25,000</div>
+                    <div class="mat-desc">Full detailed analysis. Included in Section 8 Action Plan. Highest priority.</div>
+                </div>
+            </div>
+            <div class="mat-row med">
+                <div class="mat-icon">🟡</div>
+                <div>
+                    <div class="mat-label">MEDIUM — Annual impact $10,000–$25,000</div>
+                    <div class="mat-desc">Full detailed analysis. Included in Section 8 Action Plan.</div>
+                </div>
+            </div>
+            <div class="mat-row low">
+                <div class="mat-icon">🟢</div>
+                <div>
+                    <div class="mat-label">LOW — Annual impact $5,000–$10,000</div>
+                    <div class="mat-desc">Full detailed analysis. Included in Section 8 Action Plan.</div>
+                </div>
+            </div>
+            <div class="callout warning" style="margin-top:14px;">
+                <strong>Below Threshold (&lt;$5,000 with no legal materiality):</strong> Listed in a single summary table only. No urgency rating. No detailed analysis. Excluded from the Action Plan.
+            </div>
+        </div>
+
+        <div class="card orange">
+            <h2>⚖️ Legal Materiality — Flagged Regardless of Dollar Value</h2>
+            <p>The following are always flagged, even if the dollar amount is unknown or below $5,000:</p>
+            <ul style="margin-top:12px; padding-left:20px;">
+                <li style="margin-bottom:8px; color:#555;">Expired NDA with evidence of active confidential disclosures</li>
+                <li style="margin-bottom:8px; color:#555;">Billing occurring without an uploaded contract to verify authority</li>
+                <li style="margin-bottom:8px; color:#555;">A contract referenced in billing data that has not been uploaded</li>
+                <li style="margin-bottom:8px; color:#555;">A direct conflict between two provided contract documents</li>
+                <li style="margin-bottom:8px; color:#555;">A termination notice period that is ambiguous or contradictory</li>
+                <li style="margin-bottom:8px; color:#555;">A liability or indemnification clause with no cap or undefined scope</li>
+                <li style="margin-bottom:8px; color:#555;">Active billing that contradicts contract terms for a completed billing period</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>💲 Dollar Value Rules</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Situation</th>
+                        <th>What the AI States</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Exact amount appears verbatim in a document</td>
+                        <td>States it and cites the source</td>
+                    </tr>
+                    <tr>
+                        <td>Amount requires calculation from contract figures</td>
+                        <td>States the formula and inputs, labels it [CALCULATED FROM CONTRACT DATA]</td>
+                    </tr>
+                    <tr>
+                        <td>Amount cannot be determined from available documents</td>
+                        <td>States: "NOT DETERMINABLE FROM AVAILABLE DOCUMENTS — REQUIRES AUDIT"</td>
+                    </tr>
+                    <tr>
+                        <td>Amount not in any provided document</td>
+                        <td>Never estimates, approximates, or provides a range</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- OUTPUTS TAB -->
+    <div class="tab-panel" id="tab-outputs">
+        <div class="card">
+            <h2>📤 The 9-Section Output Format</h2>
+            <p>Every analysis produces a structured report with up to 9 sections. Sections with zero findings are omitted, and the AI states "None identified." for empty checks within a section.</p>
+        </div>
+
+        <div class="output-section">
+            <h4>Section 1 — Document Inventory</h4>
+            <p>A table listing every file provided, its type, effective date, contracted fee, and status. Identifies duplicates. Lists contracts referenced in billing data that were not uploaded.</p>
+        </div>
+
+        <div class="output-section">
+            <h4>Section 2 — Executive Summary</h4>
+            <p>A metrics table: total material findings, expired contracts, expiring contracts, findings by severity, revenue opportunities, billing discrepancies, and missing contracts.</p>
+        </div>
+
+        <div class="output-section" style="border-left-color: #C0392B;">
+            <h4>🚨 Section 3 — Expired & Expiring Contract Alerts</h4>
+            <p>Always produced, even if empty. For expired contracts: end date, days since expiry, auto-renewal clause (verbatim), and contracted fee. For expiring contracts: end date, days remaining, notice deadline, and contracted fee.</p>
+        </div>
+
+        <div class="output-section" style="border-left-color: #27AE60;">
+            <h4>Section 4 — Revenue & Billing Opportunities</h4>
+            <p>Material opportunities only. Each finding (OPP-##) includes: impact level, category, full citation, verbatim quote, factual condition, contracted value, and functions impacted.</p>
+        </div>
+
+        <div class="output-section" style="border-left-color: #E67E22;">
+            <h4>Section 5 — Legal & Governance Risks</h4>
+            <p>Material risks only. Each finding (RISK-##) includes: severity, risk type, full citation, verbatim quote, factual condition, and functions impacted. Below-threshold items listed in a summary table only.</p>
+        </div>
+
+        <div class="output-section" style="border-left-color: #2980B9;">
+            <h4>Section 6 — Billing Discrepancies</h4>
+            <p>Only where a factual discrepancy exists between a contract document and billing/forecast data. Both figures stated verbatim. Both sources cited in full. No cause stated.</p>
+        </div>
+
+        <div class="output-section">
+            <h4>Section 7 — Missing or Unverifiable Terms</h4>
+            <p>Lists: undefined terms referenced in contracts, contracts in billing data that weren't uploaded, and direct conflicts between two uploaded documents on the same term.</p>
+        </div>
+
+        <div class="output-section" style="border-left-color: #8E44AD;">
+            <h4>⚡ Section 8 — Prioritized Action Plan</h4>
+            <p>All material findings in one unified table, ranked by contracted dollar value (highest first). Includes urgency level (🚨 Emergency → 🔵 Ongoing), action required, source file, dollar at stake, and owner. Followed by a 5-sentence executive summary.</p>
+        </div>
+
+        <div class="output-section">
+            <h4>Section 9 — Stakeholder Summary</h4>
+            <p>One short paragraph per function: ⚖️ Legal, 📊 Revenue Operations, 💼 Finance, 🏆 Sales Leadership, 🔧 Post-Sales/Delivery. States what each team needs to review and what data/documents are relevant to their role.</p>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="card">
+            <h2>🎯 Urgency Levels in the Action Plan</h2>
+            <table>
+                <thead>
+                    <tr><th>Level</th><th>Meaning</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>🚨 EMERGENCY</td><td>Act today</td></tr>
+                    <tr><td>🔴 THIS WEEK</td><td>Within 7 days</td></tr>
+                    <tr><td>🟡 30 DAYS</td><td>Within 30 days</td></tr>
+                    <tr><td>🟠 60 DAYS</td><td>Within 60 days</td></tr>
+                    <tr><td>🟢 90 DAYS</td><td>Within 90 days</td></tr>
+                    <tr><td>🔵 ONGOING</td><td>Operationalize as a recurring process</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🔒 Confidence Levels</h2>
+            <table>
+                <thead>
+                    <tr><th>Level</th><th>Meaning</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>VERIFIED</strong></td><td>Fully supported by verbatim contract language or data</td></tr>
+                    <tr><td><strong>INDICATIVE</strong></td><td>Supported by partial contract language or billing data, but missing one or more required verification elements</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FILTERS TAB -->
+    <div class="tab-panel" id="tab-filters">
+        <div class="card">
+            <h2>🛡️ False Positive Filters</h2>
+            <p>Before flagging any billing discrepancy, the AI applies six filters to avoid raising false alarms. These filters prevent the AI from flagging situations that have a legitimate, non-suspicious explanation.</p>
+            <div class="callout">
+                <strong>Rule:</strong> If ANY of the following filters apply, the AI does NOT flag it as a discrepancy. Only if a discrepancy remains after all filters are applied does the AI flag it.
+            </div>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 1 — Future Period Rule</h4>
+            <p>Billing data shows $0 for a year where year &gt; current year. <strong>Rationale:</strong> The period has not yet occurred — $0 is expected.</p>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 2 — Pre-Billing Trigger Rule</h4>
+            <p>Billing data shows $0 for a period before the contract's documented billing trigger date has passed. <strong>Rationale:</strong> The billing trigger date has not yet arrived.</p>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 3 — Incomplete Billing Period Rule</h4>
+            <p>Billing data shows $0 or a partial amount for a period that has not yet completed. <strong>Rationale:</strong> The billing period is still in progress.</p>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 4 — Inactive Contract Phase Rule</h4>
+            <p>The contract is in a documented "pre-activation," "pending signature," or "not yet effective" state. <strong>Rationale:</strong> The contract has not entered its active phase.</p>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 5 — Expected Zero-Billing Rule</h4>
+            <p>The contract explicitly states a $0 fee, free trial period, or pilot phase with no billing obligation. <strong>Rationale:</strong> $0 billing is the contracted amount — not a discrepancy.</p>
+        </div>
+
+        <div class="filter-card">
+            <h4>Filter 6 — Billing Cycle Mismatch Rule</h4>
+            <p>If billing cycle context is provided (e.g., "Annual on Jan 1"), $0 is not flagged for periods that fall outside the documented billing cycle. <strong>Rationale:</strong> Billing is not expected in those periods.</p>
+        </div>
+
+        <div class="callout danger" style="margin-top:20px;">
+            <strong>After All Filters:</strong> If a discrepancy remains after applying all six filters, the AI flags it with full citation and the label: <em>[DATA DISCREPANCY — CAUSE UNKNOWN — REQUIRES INTERNAL VERIFICATION]</em>. No cause is stated — that requires human investigation.
+        </div>
+
+        <div class="card">
+            <h2>❌ Fail Conditions</h2>
+            <p>If uploaded documents lack sufficient extractable text, the AI responds with:</p>
+            <div class="callout" style="font-style:italic; margin-top:10px;">
+                "Insufficient extracted contract data to perform analysis. The following documents could not be analyzed: [list]. Please verify the files are text-readable and re-upload."
+            </div>
+            <p style="margin-top:12px;">The AI will not produce a partial analysis without flagging which documents were unusable.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function toggleAccordion(header) {
+        const body = header.nextElementSibling;
+        const arrow = header.querySelector('.accordion-arrow');
+        const isOpen = body.classList.contains('open');
+        body.classList.toggle('open', !isOpen);
+        arrow.classList.toggle('open', !isOpen);
+    }
+</script>
+
+</body>
+</html>
